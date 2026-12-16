@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 마크다운 렌더링: Tailwind 리셋으로 지워진 목록 스타일 복원 */
+.wmde-markdown ul {
+  list-style: disc;
+}
+
+.wmde-markdown ol {
+  list-style: decimal;
+}
+
+.wmde-markdown ul.contains-task-list {
+  list-style: none;
+}
+
+/* 카드 미리보기: 제목 크기를 본문 수준으로 축소 */
+.markdown-compact .wmde-markdown h1,
+.markdown-compact .wmde-markdown h2,
+.markdown-compact .wmde-markdown h3,
+.markdown-compact .wmde-markdown h4,
+.markdown-compact .wmde-markdown h5,
+.markdown-compact .wmde-markdown h6 {
+  margin: 0 0 0.25rem;
+  padding: 0;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.markdown-compact .wmde-markdown p,
+.markdown-compact .wmde-markdown ul,
+.markdown-compact .wmde-markdown ol {
+  margin-bottom: 0.25rem;
+}
