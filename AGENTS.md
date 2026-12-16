@@ -2,7 +2,7 @@
 
 ## 프로젝트 개요
 
-메모 CRUD 기능을 제공하는 Next.js 웹 애플리케이션. Supabase(Postgres)에 데이터를 영속화하며, 카테고리 분류 및 검색 기능을 지원한다. 로그인 없는 공용 저장소 구조이다.
+메모 CRUD 기능을 제공하는 Next.js 웹 애플리케이션. Supabase(Postgres)에 데이터를 영속화하며, 카테고리 분류 및 검색 기능을 지원한다. Supabase Auth(이메일+비밀번호, 가입 시 이메일 인증번호 6자리)로 로그인하며, 메모는 사용자별로 분리된다(본인 메모만 접근).
 
 ## Tech Stack
 
@@ -10,7 +10,7 @@
 - **Language:** TypeScript 5.x (strict mode)
 - **UI:** React 19.1.0 + Tailwind CSS 4.x
 - **State:** Client-side state (useState, useCallback, useMemo)
-- **Persistence:** Supabase Postgres (`@supabase/supabase-js`, 클라이언트에서 직접 접근, RLS로 anon CRUD 허용). LocalStorage는 최초 1회 이전 후 삭제하는 용도로만 사용
+- **Persistence:** Supabase Postgres (`@supabase/supabase-js`, 클라이언트에서 직접 접근, RLS로 `authenticated` 사용자의 본인 메모만 허용, `anon` 접근 불가). LocalStorage는 최초 1회 이전 후 삭제하는 용도로만 사용
 - **AI:** Google Gemini API (서버 Route Handler 경유, 무료 티어 모델)
 - **Testing:** Playwright (E2E)
 - **Linting:** ESLint + Prettier

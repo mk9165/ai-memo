@@ -15,6 +15,7 @@
 | `supabase.ts` | Supabase 클라이언트 (`NEXT_PUBLIC_SUPABASE_*` 환경변수) |
 | `memoRepository.ts` | `memos` 테이블 CRUD (Memo ↔ snake_case 행 변환 포함) |
 | `migrateLocalMemos.ts` | LocalStorage 메모를 Supabase로 1회 이전 후 원본 삭제 |
+| `auth.ts` | Supabase Auth 래퍼 (`authService`: signUp, verifySignupOtp, resendSignupOtp, signIn, signOut). 오류는 `AuthServiceError`(한국어 메시지)로 변환 |
 | `theme.ts` | 테마 적용/저장 (`themeUtils`)과 첫 페인트 전 초기화 스크립트 (`THEME_INIT_SCRIPT`, layout의 `<head>`에서 실행) |
 | `localStorage.ts` | 이전 대상 LocalStorage 읽기/삭제 (신규 저장 용도로 사용 금지) |
 | `formatDate.ts` | ISO 날짜 문자열을 한국어 날짜/시간 표기로 변환 (`formatDate`) |
@@ -39,10 +40,12 @@ const memoRepository = {
 
 정의: `supabase/migrations/20261216000000_create_memos.sql`
 
-- `id uuid` PK (클라이언트가 uuid v4 생성), `user_id uuid` nullable (인증 도입 대비, 현재 미사용)
+- `id uuid` PK (클라이언트가 uuid v4 생성), `user_id uuid NOT NULL` (`auth.users` 참조, `on delete cascade`, 기본값 `auth.uid()`이므로 insert 시 생략한다)
 - `title`, `content`, `category`, `tags text[]`, `created_at`, `updated_at`
 - AI 요약은 `summary_text`, `summary_generated_at`, `summary_source_hash` 3개 컬럼 (`Memo.summary`로 매핑)
-- RLS 활성화, `anon`/`authenticated`에게 select/insert/update/delete 전체 허용. 인증 도입 시 `user_id = auth.uid()` 기반 정책으로 교체할 것
+- RLS 활성화. 정책은 `authenticated` 전용이며 모두 `(select auth.uid()) = user_id` 조건이다 (select/insert/update/delete). `anon`에는 정책이 없어 접근할 수 없다
+- 벌크 upsert(`upsertMemos`)는 `defaultToNull: false`를 유지한다. 그렇지 않으면 누락된 `user_id`가 NULL로 들어가 NOT NULL/RLS에 걸린다
+- 가입 메일에는 인증번호(`{{ .Token }}`)가 들어가야 한다. Supabase 대시보드의 "Confirm signup" 템플릿에서 설정 (코드로 변경 불가)
 - 스키마 변경은 `supabase/migrations/`에 SQL 파일을 먼저 작성하고 승인 후 적용한다
 
 ## migrateLocalMemos.ts 동작

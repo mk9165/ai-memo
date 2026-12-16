@@ -18,6 +18,7 @@
 | ---------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | `useMemos.ts`          | 메모 상태 전체 관리                                                                           | memos, CRUD 함수, 필터 함수, stats          |
 | `useMemoSummary.ts`    | 메모 1건의 AI 요약 요청 상태 (`/api/summarize` 호출, 오류 처리)                               | loading, error, summarize                   |
+| `useAuth.ts`           | Supabase 세션 상태 구독 (`onAuthStateChange`). 로그인 여부 판단은 `app/page.tsx`의 `Home`에서 수행                | session, user, loading                      |
 | `useTheme.ts`          | 다크/라이트 테마 상태와 전환 (`utils/theme`로 `<html>` 클래스와 LocalStorage에 반영)           | theme, mounted, toggleTheme                 |
 | `useTagSuggestions.ts` | 폼의 AI 태그 추천 요청 상태 (`/api/suggest-tags` 호출). 결과는 저장하지 않고 폼 안에서만 유지 | suggestions, loading, error, suggest, reset |
 

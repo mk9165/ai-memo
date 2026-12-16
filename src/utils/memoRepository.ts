@@ -110,7 +110,8 @@ export const memoRepository = {
     if (memos.length === 0) return
     const { error } = await supabase
       .from(TABLE)
-      .upsert(memos.map(memoToRow), { onConflict: 'id' })
+      // defaultToNull: false — 누락된 user_id가 NULL이 아니라 컬럼 기본값(auth.uid())을 쓰게 한다
+      .upsert(memos.map(memoToRow), { onConflict: 'id', defaultToNull: false })
     if (error) throw error
   },
 }

@@ -2,14 +2,22 @@
 
 import { useState, useCallback, useMemo } from 'react'
 import { useMemos } from '@/hooks/useMemos'
+import { useAuth } from '@/hooks/useAuth'
 import { Memo, MemoFormData } from '@/types/memo'
+import { authService } from '@/utils/auth'
+import AuthForm from '@/components/AuthForm'
 import MemoList from '@/components/MemoList'
 import MemoForm from '@/components/MemoForm'
 import MemoViewer from '@/components/MemoViewer'
 import ThemeToggle from '@/components/ThemeToggle'
 import { preloadMarkdownEditor } from '@/components/MarkdownEditor'
 
-export default function Home() {
+interface MemoAppProps {
+  userEmail: string
+  onSignOut: () => void
+}
+
+function MemoApp({ userEmail, onSignOut }: MemoAppProps) {
   const {
     memos,
     loading,
@@ -81,6 +89,20 @@ export default function Home() {
             </div>
 
             <div className="flex items-center space-x-4">
+              <span
+                className="hidden sm:inline text-sm text-gray-600 dark:text-gray-400"
+                data-testid="user-email"
+              >
+                {userEmail}
+              </span>
+              <button
+                type="button"
+                onClick={onSignOut}
+                data-testid="logout-btn"
+                className="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+              >
+                로그아웃
+              </button>
               <ThemeToggle />
               <button
                 onClick={() => setIsFormOpen(true)}
@@ -150,4 +172,30 @@ export default function Home() {
       />
     </div>
   )
+}
+
+export default function Home() {
+  const { user, loading } = useAuth()
+
+  const handleSignOut = useCallback(async () => {
+    try {
+      await authService.signOut()
+    } catch (error) {
+      console.error('Failed to sign out:', error)
+    }
+  }, [])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center text-sm text-gray-500 dark:text-gray-400">
+        불러오는 중...
+      </div>
+    )
+  }
+
+  if (!user) {
+    return <AuthForm />
+  }
+
+  return <MemoApp userEmail={user.email ?? ''} onSignOut={handleSignOut} />
 }

@@ -19,6 +19,7 @@
 | `MemoCardSkeleton.tsx` | 메모 카드 로딩 스켈레톤 (MemoItem과 동일 레이아웃) |
 | `MemoViewer.tsx` | 메모 상세 보기 모달 (ESC/배경 클릭으로 닫기, 편집/삭제, AI 요약 패널 포함, `onSaveSummary` prop) |
 | `TagSuggestions.tsx` | AI 태그 추천 UI (추천 버튼, 오류 문구, 추천 칩). `MemoForm`의 태그 영역에서 사용. 추천 칩 클릭 시 `onSelect`로 태그 추가 (버튼은 `type="button"` 필수: 폼 submit 방지) |
+| `AuthForm.tsx` | 로그인/회원가입/이메일 인증번호(OTP 6자리) 입력 폼. `authService` 호출, 오류는 한국어 메시지로 표시, 인증번호 재전송(60초 쿨다운) 포함 |
 | `ThemeToggle.tsx` | 다크/라이트 모드 전환 버튼 (헤더). `useTheme` 사용, `data-testid="theme-toggle-btn"` |
 | `CloseIcon.tsx` | 닫기(X) 아이콘 SVG. 모달/태그 삭제 버튼에서 재사용 (`className`으로 크기 지정) |
 | `MemoSummaryPanel.tsx` | AI 요약 표시 패널 (요약 버튼, 로딩/오류/오래된 요약 표시, 불릿은 `MarkdownContent`로 렌더링) |
