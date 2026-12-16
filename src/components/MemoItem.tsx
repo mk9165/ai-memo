@@ -20,11 +20,13 @@ export default function MemoItem({
 }: MemoItemProps) {
   const getCategoryColor = (category: string) => {
     const colors = {
-      personal: 'bg-blue-100 text-blue-800',
-      work: 'bg-green-100 text-green-800',
-      study: 'bg-purple-100 text-purple-800',
-      idea: 'bg-yellow-100 text-yellow-800',
-      other: 'bg-gray-100 text-gray-800',
+      personal:
+        'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200',
+      work: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-200',
+      study:
+        'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-200',
+      idea: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-200',
+      other: 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200',
     }
     return colors[category as keyof typeof colors] || colors.other
   }
@@ -32,13 +34,13 @@ export default function MemoItem({
   return (
     <div
       onClick={() => onView(memo)}
-      className="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-200 cursor-pointer"
+      className="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition-shadow duration-200 cursor-pointer"
       data-testid="memo-card"
     >
       {/* 헤더 */}
       <div className="flex justify-between items-start mb-3">
         <div className="flex-1">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2 line-clamp-2">
             {memo.title}
           </h3>
           <div className="flex items-center gap-2">
@@ -48,7 +50,7 @@ export default function MemoItem({
               {MEMO_CATEGORIES[memo.category as keyof typeof MEMO_CATEGORIES] ||
                 memo.category}
             </span>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-500 dark:text-gray-400">
               {formatDate(memo.updatedAt)}
             </span>
           </div>
@@ -63,7 +65,7 @@ export default function MemoItem({
             }}
             onMouseEnter={preloadMarkdownEditor}
             onFocus={preloadMarkdownEditor}
-            className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+            className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg transition-colors"
             title="편집"
           >
             <svg
@@ -87,7 +89,7 @@ export default function MemoItem({
                 onDelete(memo.id)
               }
             }}
-            className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+            className="p-2 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors"
             title="삭제"
           >
             <svg
@@ -110,7 +112,7 @@ export default function MemoItem({
       {/* 내용 */}
       <div className="relative mb-4 max-h-28 overflow-hidden pointer-events-none">
         <MarkdownContent source={memo.content} compact />
-        <div className="absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white dark:from-gray-800 to-transparent" />
       </div>
 
       {/* 태그 */}
@@ -119,7 +121,7 @@ export default function MemoItem({
           {memo.tags.map((tag, index) => (
             <span
               key={index}
-              className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-md"
+              className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded-md"
             >
               #{tag}
             </span>

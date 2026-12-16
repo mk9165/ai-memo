@@ -20,7 +20,6 @@ export default function MarkdownContent({
 }: MarkdownContentProps) {
   return (
     <div
-      data-color-mode="light"
       data-testid="markdown-content"
       className={compact ? 'markdown-compact' : undefined}
     >

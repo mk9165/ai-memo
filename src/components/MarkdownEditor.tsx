@@ -17,7 +17,7 @@ export const preloadMarkdownEditor = () => {
 const MDEditor = dynamic(loadMDEditor, {
   ssr: false,
   loading: () => (
-    <div className="flex items-center justify-center h-[300px] border border-gray-300 rounded-lg text-sm text-gray-500">
+    <div className="flex items-center justify-center h-[300px] border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-400">
       에디터를 불러오는 중...
     </div>
   ),
@@ -37,7 +37,8 @@ export default function MarkdownEditor({
   placeholder,
 }: MarkdownEditorProps) {
   return (
-    <div data-color-mode="light" data-testid="markdown-editor">
+    // data-color-mode는 <html>에서 테마에 맞춰 설정한다 (useTheme)
+    <div data-testid="markdown-editor">
       <MDEditor
         value={value}
         onChange={val => onChange(val ?? '')}

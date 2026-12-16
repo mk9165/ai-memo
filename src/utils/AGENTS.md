@@ -15,6 +15,7 @@
 | `supabase.ts` | Supabase 클라이언트 (`NEXT_PUBLIC_SUPABASE_*` 환경변수) |
 | `memoRepository.ts` | `memos` 테이블 CRUD (Memo ↔ snake_case 행 변환 포함) |
 | `migrateLocalMemos.ts` | LocalStorage 메모를 Supabase로 1회 이전 후 원본 삭제 |
+| `theme.ts` | 테마 적용/저장 (`themeUtils`)과 첫 페인트 전 초기화 스크립트 (`THEME_INIT_SCRIPT`, layout의 `<head>`에서 실행) |
 | `localStorage.ts` | 이전 대상 LocalStorage 읽기/삭제 (신규 저장 용도로 사용 금지) |
 | `formatDate.ts` | ISO 날짜 문자열을 한국어 날짜/시간 표기로 변환 (`formatDate`) |
 | `summary.ts` | AI 요약 content 해시 및 오래된 요약 판단 |
@@ -132,6 +133,7 @@ export const utilName = {
 
 현재 사용 중인 키:
 - `memo-app-memos` — Supabase 전환 이전의 메모 데이터. 이전 후 삭제되며 신규 기록 금지
+- `memo-app-theme` — 테마 설정 (`light` | `dark`). 없으면 OS 설정(`prefers-color-scheme`)을 따른다
 
 새 키 추가 시:
 - 접두사 `memo-app-` 사용
